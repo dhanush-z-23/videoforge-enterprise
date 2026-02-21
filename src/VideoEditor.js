@@ -85,7 +85,7 @@ export default function VideoEditor(){
   var[bgM,setBgM]=useState("ambient");
   var[tlZ,setTlZ]=useState(1);
   var[outro,setOutro]=useState(false);
-  var[outroDur,setOutroDur]=useState(3);
+  var[outroDur]=useState(3);
   var[merging,setMerging]=useState(false);
   var[mergeProg,setMergeProg]=useState(0);
   var[merged,setMerged]=useState(false);
@@ -106,7 +106,7 @@ export default function VideoEditor(){
   var voiceTimerRef=useRef(null);
 
   useEffect(function(){if(brandDone&&step===0){var t=setTimeout(function(){setStep(1)},1200);return function(){clearTimeout(t)}}},[brandDone,step]);
-  useEffect(function(){if(step===5&&concept){var s=VOICES.filter(function(v){return v.bf.includes(concept)}).slice(0,3);setSugVoices(s.map(function(v){return v.id}));if(!voice&&s.length)setVoice(s[0].id)}},[step,concept]);
+  useEffect(function(){if(step===5&&concept){var s=VOICES.filter(function(v){return v.bf.includes(concept)}).slice(0,3);setSugVoices(s.map(function(v){return v.id}));if(!voice&&s.length)setVoice(s[0].id)}},[step,concept,voice]);
 
   var totD=scenes.reduce(function(a,s){return a+s.duration},0)+(outro?outroDur:0);
 
@@ -119,7 +119,7 @@ export default function VideoEditor(){
     }else{if(playRef.current)clearInterval(playRef.current)}
   },[play,step,totD]);
 
-  useEffect(function(){if(aiTgt!==null&&scenes[aiTgt]){setAiPr(scenes[aiTgt].prompt)}},[aiTgt]);
+  useEffect(function(){if(aiTgt!==null&&scenes[aiTgt]){setAiPr(scenes[aiTgt].prompt)}},[aiTgt,scenes]);
   useEffect(function(){if(playingVoice){if(voiceTimerRef.current)clearTimeout(voiceTimerRef.current);voiceTimerRef.current=setTimeout(function(){setPlayingVoice(null)},4000);return function(){clearTimeout(voiceTimerRef.current)}}},[playingVoice]);
 
   function toggleVoicePreview(vid){if(playingVoice===vid){setPlayingVoice(null)}else{setPlayingVoice(vid)}}
